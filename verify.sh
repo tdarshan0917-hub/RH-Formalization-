@@ -20,6 +20,7 @@ import RHFormalization
 #print axioms RHFormalization.graphEuler_tendsto_logDeriv_zeta
 #print axioms RHFormalization.graph_logDeriv_tendsto_zeta
 #print axioms RHFormalization.ccm_zeros_real
+#print axioms RHFormalization.ccm_xihat_zeros_real
 #print axioms RHFormalization.hPdense_of_vonKoch
 #print axioms RHFormalization.HPdense_iff_RH
 LEAN

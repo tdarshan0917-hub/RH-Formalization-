@@ -144,4 +144,41 @@ theorem ccm_zeros_real {n : Type*} [Fintype n] [DecidableEq n]
 
 #print axioms ccm_zeros_real
 
+/-- **CCM-1′ — zeros of `ξ̂`.** With `ξ̂(z) = 2L^{-1/2} sin(zL/2) Σ_j ξ_j/(z - d_j)` (CCM Prop. 5.9),
+every zero lies at a node `d_j` or is a zero of the product away from the nodes; in both cases it is
+real. -/
+theorem ccm_xihat_zeros_real {n : Type*} [Fintype n] [DecidableEq n]
+    (d ξ : n → ℝ) (T : n → n → ℂ) (β : n → ℂ)
+    (hsymm : ∀ i j, T i j = T j i)
+    (hker : ∀ i, ∑ j, T i j * (ξ j : ℂ) = 0)
+    (hdisp : ∀ i j, T i j * ((d j : ℂ) - d i) = β j - β i)
+    (hsum : ∑ j, (ξ j : ℂ) = 1)
+    (hpos : ∀ w : n → ℂ, ∑ i, w i = 0 → w ≠ 0 →
+      ∑ i, ∑ j, starRingEnd ℂ (w i) * T i j * w j ≠ 0)
+    (L : ℝ) (hL : L ≠ 0) (z : ℂ)
+    (h : (∃ j, z = (d j : ℂ)) ∨
+      Complex.sin (z * L / 2) * ∑ j, (ξ j : ℂ) / (z - d j) = 0) :
+    z.im = 0 := by
+  by_cases hz : ∀ j, z ≠ (d j : ℂ)
+  · rcases h with ⟨j, hj⟩ | h
+    · exact absurd hj (hz j)
+    rcases mul_eq_zero.mp h with hs | hR
+    · obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.mp hs
+      have hL' : (L : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hL
+      have hz' : z = ((2 * k * Real.pi / L : ℝ) : ℂ) := by
+        push_cast
+        rw [eq_div_iff hL']
+        first
+          | linear_combination (-2 : ℂ) * hk
+          | linear_combination (2 : ℂ) * hk
+      rw [hz']
+      exact Complex.ofReal_im _
+    · exact ccm_zeros_real d ξ T β hsymm hker hdisp hsum hpos z hz hR
+  · push_neg at hz
+    obtain ⟨j, hj⟩ := hz
+    rw [hj]
+    exact Complex.ofReal_im _
+
+#print axioms ccm_xihat_zeros_real
+
 end RHFormalization
