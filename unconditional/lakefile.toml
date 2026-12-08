@@ -1,0 +1,16 @@
+name = "RHUnconditional"
+defaultTargets = ["RHUnconditional"]
+
+[[require]]
+name = "RHFormalization"
+git = "https://github.com/tdarshan0917-hub/RH-Formalization-.git"
+rev = "b965a2dec842c70dd9d2757c7f924322c812acd1"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean.git"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+[[lean_lib]]
+name = "RHUnconditional"
