@@ -26,7 +26,8 @@ lemma IsPolar.neg' {E : ℝ → ℝ} {r : ℂ → ℂ} (h : IsPolar E r) : IsPol
   refine ⟨hm.neg, C, fun s ↦ -Φ s, fun x ↦ (hM x).neg, fun v hv ↦ ?_, fun s hs ↦ ?_,
     fun s hs ↦ ?_, fun ρ hρ ↦ ?_⟩
   · simpa using hb v hv
-  · rw [ht s hs, ← MeasureTheory.integral_neg]
+  · show -Φ s = _
+    rw [ht s hs, ← MeasureTheory.integral_neg]
     congr 1
     funext v
     simp only [Pi.neg_apply, Complex.ofReal_neg, neg_mul]
@@ -61,7 +62,7 @@ lemma riemannZeta_ne_zero_of_lower {σ : ℝ} (hσ : 1 / 2 ≤ σ)
             rw [← Real.exp_add]
             congr 1
             ring
-    have hL := (isPolar_landauE hσ).neg'.landau hβ0 hr hw hβρ
+    have hL := (IsPolar.neg' (isPolar_landauE hσ)).landau hβ0 hr hw hβρ
     have hL' : landauRes σ ρ = 0 := by
       have : -(landauRes σ ρ) = 0 := hL
       exact neg_eq_zero.mp this
