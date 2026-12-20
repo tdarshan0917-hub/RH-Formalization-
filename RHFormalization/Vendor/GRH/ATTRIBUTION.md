@@ -25,3 +25,5 @@ Each declaration below adapts or closely follows, in whole or in part and with c
 | `src/Lib/General/LinearAlgebra/Base.lean` | `isUnit_fromBlocks_zero₂₁'` | `Matrix.isUnit_fromBlocks_zero₂₁` | `Mathlib/LinearAlgebra/Matrix/SchurComplement.lean` |
 | `src/Lib/General/LinearAlgebra/Base.lean` | `twoBlockTriangular_det₀` | `Matrix.twoBlockTriangular_det` | `Mathlib/LinearAlgebra/Matrix/Block.lean` |
 | `src/Lib/General/NumberTheory/QuadField.lean` | `totient_mul_totient_le_finrank` | `IsPrimitiveRoot.lcm_totient_le_finrank` | `Mathlib/NumberTheory/Cyclotomic/PrimitiveRoots.lean` |
+| `src/Lib/General/Analysis/OstrowskiTaussky.lean` | `rootCoeffEval_map` | `WittVector.IsPoly.map` | `Mathlib/RingTheory/WittVector/IsPoly.lean` |
+| `src/Lib/General/NumberTheory/ZeroSymmetry.lean` | `prod_euler_factor_ne_zero` | `DirichletCharacter.LFunction_changeLevel` | `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` |
