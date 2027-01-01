@@ -64,8 +64,10 @@ theorem weight_integral_eq (n : ℕ) :
       simpa using (hasDerivAt_id u).div_const 2
     have h2 := (Real.hasDerivAt_exp (u/2)).comp u h1
     have h3 := h2.const_mul (2:ℝ)
-    convert h3 using 1
-    ring
+    -- the composed function is definitionally `fun t => 2 * exp (t/2)`; fix the value only
+    first
+      | exact h3.congr_deriv (by ring)
+      | (convert h3 using 1 <;> simp [Function.comp_def] <;> ring)
   have hint : IntervalIntegrable (fun u : ℝ => Real.exp (u/2))
       MeasureTheory.volume 0 (admR n) :=
     (Real.continuous_exp.comp (continuous_id.div_const 2)).intervalIntegrable _ _

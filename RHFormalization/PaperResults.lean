@@ -1,0 +1,48 @@
+import RHFormalization.AscoliLocBddBridge
+import RHFormalization.CompensatedBDecisiveEndpoint
+import RHFormalization.DBFFCompensator
+import RHFormalization.DecodedFlatTerminus
+import RHFormalization.DenseBridgeIdentity
+import RHFormalization.DenseCenteredDiagClosed
+import RHFormalization.DenseDecodedPotential
+import RHFormalization.DenseDefectLocBdd
+import RHFormalization.DenseDiagLowFreqSplit
+import RHFormalization.DenseEnergyLowerBound
+import RHFormalization.DensePairBlocks
+import RHFormalization.DensePerturbedEnergy
+import RHFormalization.DenseSealB8
+import RHFormalization.DenseSealEndpoint
+import RHFormalization.DenseTraceCS
+import RHFormalization.DenseTwoModeCos
+import RHFormalization.DenseWeightedCS
+import RHFormalization.DenseWindowBound
+import RHFormalization.GalerkinDiagonalFormula
+import RHFormalization.GalerkinOneLetterNormalizationLock
+import RHFormalization.HonestEndpointV7
+import RHFormalization.MeromorphyAssembly
+import RHFormalization.PoleGeometry
+import RHFormalization.PolylogEndpoint
+import RHFormalization.PolylogSquareStageBridge
+import RHFormalization.PolylogStageClosedForm
+import RHFormalization.RHConverseStageA
+import RHFormalization.RHSemanticLock
+import RHFormalization.RawGaussianFrameObstruction
+import RHFormalization.StageAEquivalence
+import RHFormalization.StageAUnconditional
+import RHFormalization.TrialEnergy.Engine
+import RHFormalization.TrialEnergy.EngineDirect
+import RHFormalization.TrialEnergy.EngineLower
+import RHFormalization.TrialEnergy.HingeTransfer
+import RHFormalization.TrialEnergy.TwistedEngine
+import RHFormalization.TrialEnergy.TwistedLower
+import RHFormalization.VonKochDiscrepancyBound
+import RHFormalization.VonKochToStageA
+
+/-!
+# Paper results
+
+Imports every module whose results are cited in the paper
+"A prime-weighted operator criterion for the Riemann Hypothesis, machine-checked in Lean 4".
+`lake build` builds this file and everything it depends on; `verify.sh` prints the
+axioms of each cited theorem.
+-/

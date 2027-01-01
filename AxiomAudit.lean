@@ -1,3 +1,0 @@
-import RHFormalization
-open RHFormalization
-#print axioms RHFormalization.RH_follows_from_packaged_spine

@@ -12,4 +12,4 @@ lean_lib RHFormalization where
 
 @[default_target]
 lean_lib RHCertified where
-  roots := #[`RHFormalization.StageAUnconditional]
+  roots := #[`RHFormalization.PaperResults]

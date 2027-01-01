@@ -24,8 +24,14 @@ theorem hasDerivAt_dysonInterp_freeFactor
     simpa using (hasDerivAt_id u).const_sub t
   -- comp: (hg.comp u hf) : HasDerivAt (g ∘ f) (g'(f u) • f') u  — but for ℝ→ℝ scalar it's mul
   have hcomp := HasDerivAt.scomp u hg hf
-  -- hcomp value: (exp((t-u)•(-K)) * (-K)) • (-1) ; simplify smul by -1 and neg
-  simpa [neg_one_smul, mul_neg, neg_neg] using hcomp
+  -- hcomp value: (-1) • (exp((t-u)•(-K)) * (-K)); rewrite it to exp((t-u)•(-K)) * K
+  have hval : ((-1:ℝ) • (NormedSpace.exp ((t - u) • (-(galerkinK (N := N) L)))
+      * (-(galerkinK (N := N) L))))
+      = NormedSpace.exp ((t - u) • (-(galerkinK (N := N) L))) * (galerkinK (N := N) L) := by
+    rw [neg_one_smul, mul_neg, neg_neg]
+  first
+    | exact hcomp.congr_deriv hval
+    | simpa [Function.comp_def, neg_one_smul, mul_neg, neg_neg] using hcomp
 
 #print axioms hasDerivAt_dysonInterp_freeFactor
 

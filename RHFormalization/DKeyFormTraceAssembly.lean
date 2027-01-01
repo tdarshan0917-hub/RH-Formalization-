@@ -20,9 +20,15 @@ theorem trace_integral_comm_real
   let T : Matrix (Fin N) (Fin N) ℝ →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap (Matrix.traceLinearMap (Fin N) ℝ ℝ)
   have hTapp : ∀ M : Matrix (Fin N) (Fin N) ℝ, T M = M.trace := fun M => rfl
-  have hFI : IntervalIntegrable F MeasureTheory.volume 0 t :=
-    hcontF.intervalIntegrable 0 t
-  have hcomm := ContinuousLinearMap.intervalIntegral_comp_comm T hFI
+  -- Integrability is proved against the lemma's own expected type, so its instances come
+  -- from the matrix norm (as in GalerkinDuhamelIdentity, which builds), not from the
+  -- separate global matrix topology that instance search cannot match to it.
+  have hcomm : ∫ u in (0:ℝ)..t, T (F u) = T (∫ u in (0:ℝ)..t, F u) :=
+    ContinuousLinearMap.intervalIntegral_comp_comm T (by
+      first
+        | (apply ContinuousOn.intervalIntegrable; exact hcontF.continuousOn)
+        | (apply Continuous.intervalIntegrable; exact hcontF)
+        | exact hcontF.intervalIntegrable 0 t)
   simp only [hTapp] at hcomm
   exact hcomm.symm
 
