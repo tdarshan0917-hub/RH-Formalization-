@@ -132,4 +132,4 @@ The last line should read `PASS: 63 theorems, only [propext, Classical.choice, Q
 
 ## Rights and citation
 
-See `COPYRIGHT.md`. The files in `RHFormalization/Vendor/GRH/` remain under the Apache License 2.0. To cite this work, see `CITATION.cff`.
+Copyright © 2026 Travis Darshan, licensed under the Apache License 2.0 (see `LICENSE` and `COPYRIGHT.md`). The files in `RHFormalization/Vendor/GRH/` are © Anthropic, PBC, also under the Apache License 2.0. To cite this work, see `CITATION.cff`.

@@ -4,6 +4,8 @@ type: software
 authors:
   - family-names: "Darshan"
     given-names: "Travis"
+    orcid: "https://orcid.org/0009-0002-9940-0815"
 title: "RH-Formalization: Lean 4 Formal Research Program for an Operator-Theoretic Approach to the Riemann Hypothesis"
 doi: "10.5281/zenodo.21960406"
 url: "https://github.com/tdarshan0917-hub/RH-Formalization-"
+license: Apache-2.0
